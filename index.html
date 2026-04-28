@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Norte Digital — Tu negocio online, hoy. Página web profesional en menos de 24 horas. Monterrey, Nuevo León.">
+  <title>Norte Digital — Tu negocio online, hoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =====================
+       RESET
+    ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { background: none; border: none; cursor: pointer; font-family: inherit; }
+
+    /* =====================
+       DESIGN SYSTEM
+    ===================== */
+    :root {
+      --bg:           #0D0D0D;
+      --surface:      #141414;
+      --surface2:     #1C1C1C;
+      --border:       #2A2A2A;
+      --accent:       #FF5C00;
+      --accent-lt:    #FF7A2B;
+      --accent-bg:    rgba(255,92,0,0.08);
+      --secondary:    #FFD000;
+      --text:         #F2F2F2;
+      --muted:        #888888;
+      --dim:          #444444;
+
+      --display: 'Bebas Neue', sans-serif;
+      --body:    'Familjen Grotesk', sans-serif;
+
+      --hero-size: clamp(64px, 12vw, 140px);
+
+      --r-sm:   6px;
+      --r-md:   12px;
+      --r-lg:   20px;
+      --r-xl:   32px;
+      --r-full: 9999px;
+
+      --shadow-accent: 0 8px 32px rgba(255,92,0,0.28);
+      --spring: 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      --ease:   0.25s ease;
+    }
+
+    /* =====================
+       BASE
+    ===================== */
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px)  { .container { padding: 0 40px; } }
+    @media (min-width: 1200px) { .container { padding: 0 48px; } }
+
+    /* =====================
+       TAG
+    ===================== */
+    .tag {
+      display: inline-block;
+      font-family: var(--body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: var(--r-full);
+    }
+
+    /* =====================
+       BUTTONS
+    ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--display);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      padding: 14px 28px;
+      border-radius: var(--r-md);
+      border: none;
+      cursor: pointer;
+      transition: all var(--spring);
+      line-height: 1;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn-primary:hover {
+      background: var(--accent-lt);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-dark {
+      background: #000;
+      color: var(--text);
+    }
+    .btn-dark:hover {
+      background: #111;
+      transform: translateY(-2px);
+    }
+    .btn-lg { font-size: 18px; padding: 17px 36px; }
+
+    /* =====================
+       REVEAL
+    ===================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+
+    /* =====================
+       NAVBAR
+    ===================== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 0;
+      transition: background var(--ease), border-color var(--ease), padding var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(13,13,13,0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+
+    .nav-links {
+      display: none;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--ease);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta { display: none; }
+    @media (min-width: 768px) { .nav-cta { display: inline-flex; } }
+
+    /* Hamburger */
+    .ham {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      z-index: 101;
+      position: relative;
+    }
+    @media (min-width: 768px) { .ham { display: none; } }
+    .ham span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all var(--ease);
+      border-radius: 2px;
+    }
+    .ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mob-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease);
+    }
+    .mob-menu.open { opacity: 1; pointer-events: all; }
+    .mob-menu a {
+      font-family: var(--display);
+      font-size: 44px;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      transition: color var(--ease);
+    }
+    .mob-menu a:hover { color: var(--accent); }
+
+    /* =====================
+       HERO
+    ===================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 160px 0 100px;
+    }
+
+    /* Noise texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      pointer-events: none;
+    }
+
+    /* Orange glow — top right */
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,92,0,0.14) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    /* Geometric ring */
+    .hero-ring {
+      position: absolute;
+      top: 80px;
+      right: 80px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,92,0,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: spin 40s linear infinite;
+    }
+    .hero-ring::after {
+      content: '';
+      position: absolute;
+      top: 30px; left: 30px; right: 30px; bottom: 30px;
+      border: 1px solid rgba(255,92,0,0.07);
+      border-radius: 50%;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Bottom divider */
+    .hero-rule {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border) 25%, var(--border) 75%, transparent);
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 860px; }
+
+    .hero-tag { margin-bottom: 28px; }
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: var(--hero-size);
+      line-height: 0.93;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+    .hero-h1 em { color: var(--accent); font-style: normal; }
+
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: var(--display);
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stat-sep { width: 1px; height: 36px; background: var(--border); }
+
+    /* Hero entrance stagger */
+    .hero-tag  { animation: aUp .65s ease .1s both; }
+    .hero-h1   { animation: aUp .65s ease .25s both; }
+    .hero-sub  { animation: aUp .65s ease .4s both; }
+    .hero-btns { animation: aUp .65s ease .52s both; }
+    .hero-stats{ animation: aUp .65s ease .65s both; }
+    @keyframes aUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* =====================
+       SECTION COMMON
+    ===================== */
+    .section { padding: 96px 0; }
+    @media (min-width: 768px) { .section { padding: 128px 0; } }
+
+    .sec-head {
+      max-width: 580px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+    .sec-head .tag { margin-bottom: 20px; }
+    .sec-head h2 {
+      font-family: var(--display);
+      font-size: clamp(40px, 5vw, 68px);
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 em { color: var(--accent); font-style: normal; }
+    .sec-head p { font-size: 17px; color: var(--muted); line-height: 1.65; }
+
+    /* =====================
+       VALUE PROPS
+    ===================== */
+    .value-sec { background: var(--surface); }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    @media (min-width: 700px) { .value-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .val-card {
+      background: var(--surface);
+      padding: 48px 36px;
+      transition: background var(--ease);
+    }
+    .val-card:hover { background: var(--surface2); }
+
+    .val-icon { font-size: 30px; display: block; margin-bottom: 20px; }
+    .val-num {
+      font-family: var(--display);
+      font-size: 52px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .val-card h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .val-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* =====================
+       PROCESS
+    ===================== */
+    .proc-sec { background: var(--bg); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px)  { .steps { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4,1fr); } }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 32px 28px;
+      transition: border-color var(--ease), transform var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background var(--ease);
+    }
+    .step:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .step:hover::before { background: var(--accent); }
+
+    .step-n {
+      font-family: var(--display);
+      font-size: 72px;
+      line-height: 1;
+      color: var(--border);
+      margin-bottom: 16px;
+      transition: color var(--ease);
+    }
+    .step:hover .step-n { color: var(--accent); }
+    .step h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+    /* =====================
+       CASE STUDY
+    ===================== */
+    .case-sec { background: var(--surface); }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    @media (min-width: 900px) { .case-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* Browser mockup */
+    .browser {
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--surface2);
+      aspect-ratio: 16/10;
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-bar {
+      height: 38px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .bdot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .bdot-r { background: #FF5F57; }
+    .bdot-y { background: #FFBD2E; }
+    .bdot-g { background: #28C940; }
+    .burl {
+      flex: 1;
+      margin-left: 8px;
+      height: 20px;
+      background: var(--surface);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+    .burl span { font-size: 10px; color: var(--dim); font-family: monospace; }
+    .browser-body {
+      flex: 1;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mb-hero {
+      height: 72px;
+      background: var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 14px;
+      gap: 10px;
+    }
+    .mb-accent { width: 40px; height: 6px; background: var(--accent); border-radius: 3px; }
+    .mb-lines { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .mb-line { height: 6px; background: #2A2A2A; border-radius: 3px; }
+    .mb-row { display: flex; gap: 8px; }
+    .mb-block { height: 44px; background: var(--border); border-radius: 6px; flex: 1; }
+    .mb-cta { background: var(--accent); opacity: 0.7; flex: 0.5; }
+
+    .case-copy {}
+    .case-copy .tag { margin-bottom: 20px; }
+    .case-copy h2 {
+      font-family: var(--display);
+      font-size: clamp(34px,4vw,54px);
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+    .case-copy h2 em { color: var(--accent); font-style: normal; }
+    .case-copy p { font-size: 17px; color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+
+    .case-metrics {
+      display: flex;
+      gap: 28px;
+      padding: 20px 24px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(255,92,0,0.15);
+      border-radius: var(--r-md);
+      margin-bottom: 32px;
+    }
+    .cm-val {
+      font-family: var(--display);
+      font-size: 40px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .cm-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .cm-sep { width: 1px; background: rgba(255,92,0,0.15); }
+
+    /* =====================
+       PRICING
+    ===================== */
+    .price-sec { background: var(--bg); }
+
+    .price-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 56px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      border: 1px solid rgba(255,92,0,0.25);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: var(--r-full);
+      margin-bottom: 24px;
+    }
+
+    .price-display {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .p-cur {
+      font-family: var(--display);
+      font-size: 28px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .p-amt {
+      font-family: var(--display);
+      font-size: 96px;
+      line-height: 1;
+      color: var(--text);
+    }
+    .p-period { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+    .price-div { height: 1px; background: var(--border); margin: 0 0 28px; }
+
+    .price-feats {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .feat-chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      border: 1px solid rgba(255,92,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .price-note { font-size: 13px; color: var(--dim); margin-top: 16px; }
+
+    /* =====================
+       FAQ
+    ===================== */
+    .faq-sec { background: var(--surface); }
+
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: border-color var(--ease);
+    }
+    .faq-item.open { border-color: var(--accent); }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      user-select: none;
+      transition: color var(--ease);
+    }
+    .faq-item.open .faq-q { color: var(--accent); }
+
+    .faq-ico {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform var(--ease), border-color var(--ease), background var(--ease), color var(--ease);
+    }
+    .faq-item.open .faq-ico {
+      transform: rotate(45deg);
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 24px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      transition: max-height 0.35s ease, padding var(--ease);
+    }
+    .faq-item.open .faq-a { max-height: 180px; padding: 0 24px 20px; }
+
+    /* =====================
+       CTA FINAL
+    ===================== */
+    .cta-final {
+      background: var(--accent);
+      padding: 96px 0;
+    }
+    @media (min-width: 768px) { .cta-final { padding: 128px 0; } }
+
+    .cta-inner {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cta-inner h2 {
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 88px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #000;
+      margin-bottom: 16px;
+    }
+    .cta-inner p {
+      font-size: 18px;
+      color: rgba(0,0,0,0.6);
+      margin-bottom: 40px;
+      line-height: 1.5;
+    }
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    .footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    @media (min-width: 768px) {
+      .footer-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .footer-logo em { color: var(--accent); font-style: normal; }
+    .footer-tagline { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .footer-city { font-size: 13px; color: var(--dim); }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color var(--ease);
+    }
+    .footer-link:hover { color: var(--text); }
+    .footer-link-icon { font-size: 15px; }
+
+    .footer-bot {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .footer-bot { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+    .footer-bot p { font-size: 13px; color: var(--dim); }
+    .footer-bot-links { display: flex; gap: 20px; }
+    .footer-bot-links a { font-size: 13px; color: var(--dim); transition: color var(--ease); }
+    .footer-bot-links a:hover { color: var(--muted); }
+
+    /* =====================
+       WHATSAPP FLOAT
+    ===================== */
+    .wa {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 200;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.38);
+      transition: transform var(--spring), box-shadow var(--ease);
+      animation: aUp 0.7s ease 1.4s both;
+    }
+    .wa:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+    .wa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #25D366;
+      animation: waPulse 2.5s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes waPulse {
+      0%,100% { transform: scale(1); opacity: .5; }
+      50%      { transform: scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">NORTE<em>.</em>DIGITAL</a>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#precio">Precio</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#precio" class="btn btn-primary nav-cta">QUIERO MI PÁGINA</a>
+      <button class="ham" id="ham" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#servicios" class="mob-l">SERVICIOS</a>
+  <a href="#proceso"   class="mob-l">PROCESO</a>
+  <a href="#precio"    class="mob-l">PRECIO</a>
+  <a href="#faq"       class="mob-l">FAQ</a>
+  <a href="#precio" class="btn btn-primary btn-lg">QUIERO MI PÁGINA</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-rule"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag">🔶 Monterrey, Nuevo León</span>
+      </div>
+      <h1 class="hero-h1">
+        TU NEGOCIO<br><em>ONLINE</em> HOY.
+      </h1>
+      <p class="hero-sub">
+        Hacemos tu página web en <strong>menos de 24 horas</strong>.<br>
+        Tú no tocas nada — nosotros nos encargamos de todo.
+      </p>
+      <div class="hero-btns">
+        <a href="#precio" class="btn btn-primary btn-lg">QUIERO MI PÁGINA →</a>
+        <a href="#caso"   class="btn btn-ghost btn-lg">Ver ejemplo real</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">+80</div>
+          <div class="stat-lbl">negocios regiomontanos online</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div>
+          <div class="stat-val">24H</div>
+          <div class="stat-lbl">tiempo de entrega</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div>
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">llave en mano</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="section value-sec" id="servicios">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">Por qué elegirnos</span>
+      <h2>SIN COMPLICACIONES,<br><em>SIN PRETEXTOS</em></h2>
+      <p>No necesitas saber de tecnología. Solo necesitas a alguien que lo haga por ti.</p>
+    </div>
+    <div class="value-grid">
+      <div class="val-card reveal">
+        <span class="val-icon">⚡</span>
+        <div class="val-num">24H</div>
+        <h3>ENTREGA EN 24 HORAS</h3>
+        <p>Llenaste el formulario hoy, mañana tu negocio ya tiene presencia en internet. Así de simple.</p>
+      </div>
+      <div class="val-card reveal d1">
+        <span class="val-icon">🔑</span>
+        <div class="val-num">0</div>
+        <h3>LLAVE EN MANO</h3>
+        <p>Tú nos das la información, nosotros hacemos todo: diseño, textos, fotos y configuración técnica.</p>
+      </div>
+      <div class="val-card reveal d2">
+        <span class="val-icon">🌐</span>
+        <div class="val-num">∞</div>
+        <h3>DOMINIO INCLUIDO</h3>
+        <p>Tu dirección web (tunegocio.com.mx) ya va incluida. Sin costos ocultos, sin sorpresas al final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section proc-sec" id="proceso">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">Proceso</span>
+      <h2>4 PASOS Y<br><em>TU NEGOCIO VIVE</em></h2>
+      <p>El proceso más sencillo del mundo para tener tu página web lista y funcionando.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <h3>LLENAS EL FORMULARIO</h3>
+        <p>Te pedimos solo lo básico: nombre de tu negocio, qué haces, cómo te contactan y qué quieres que haga tu página.</p>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-n">02</div>
+        <h3>NOS MANDAS TU INFO</h3>
+        <p>Fotos, logo o colores que ya tengas. Si no tienes nada, nosotros lo resolvemos con recursos profesionales.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-n">03</div>
+        <h3>REVISAS EL DISEÑO</h3>
+        <p>Te mandamos una vista previa por WhatsApp. Tienes hasta 3 rondas de ajustes incluidas sin costo extra.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-n">04</div>
+        <h3>TU PÁGINA VA LIVE</h3>
+        <p>Publicamos todo, configuramos el dominio y listo. Tu negocio ya aparece en Google y puede recibir clientes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="section case-sec" id="caso">
+  <div class="container">
+    <div class="case-grid">
+      <div class="browser reveal">
+        <div class="browser-bar">
+          <div class="bdot bdot-r"></div>
+          <div class="bdot bdot-y"></div>
+          <div class="bdot bdot-g"></div>
+          <div class="burl"><span>revitalimpieza.com.mx</span></div>
+        </div>
+        <div class="browser-body">
+          <div class="mb-hero">
+            <div class="mb-lines">
+              <div class="mb-accent"></div>
+              <div class="mb-line" style="width:75%"></div>
+              <div class="mb-line" style="width:50%"></div>
+            </div>
+            <div style="width:52px;height:52px;background:var(--accent);border-radius:6px;opacity:.75;flex-shrink:0;"></div>
+          </div>
+          <div class="mb-row">
+            <div class="mb-block"></div>
+            <div class="mb-block"></div>
+            <div class="mb-block"></div>
+          </div>
+          <div class="mb-row">
+            <div class="mb-block" style="height:32px;flex:2;"></div>
+            <div class="mb-block mb-cta" style="height:32px;"></div>
+          </div>
+          <div class="mb-row">
+            <div class="mb-block" style="height:28px;"></div>
+            <div class="mb-block" style="height:28px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-copy reveal d2">
+        <span class="tag">Caso real</span>
+        <h2>REVITALIMPIEZA:<br><em>ONLINE EN MENOS<br>DE 24 HORAS</em></h2>
+        <p>Servicio de limpieza profesional en Monterrey. No tenían presencia digital. Hoy reciben clientes directo de Google.</p>
+        <div class="case-metrics">
+          <div>
+            <div class="cm-val">24H</div>
+            <div class="cm-lbl">Tiempo de entrega</div>
+          </div>
+          <div class="cm-sep"></div>
+          <div>
+            <div class="cm-val">+40</div>
+            <div class="cm-lbl">Leads primer mes</div>
+          </div>
+          <div class="cm-sep"></div>
+          <div>
+            <div class="cm-val">$0</div>
+            <div class="cm-lbl">Esfuerzo del cliente</div>
+          </div>
+        </div>
+        <a href="#precio" class="btn btn-primary">QUIERO LO MISMO →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section price-sec" id="precio">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">Precio</span>
+      <h2>UN PRECIO.<br><em>SIN LETRA CHICA.</em></h2>
+      <p>Todo lo que necesitas para estar en internet, en un solo pago sin sorpresas.</p>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-badge">Todo incluido</div>
+      <div class="price-display">
+        <span class="p-cur">$</span>
+        <span class="p-amt">2,500</span>
+      </div>
+      <p class="p-period">MXN · Pago único · Sin mensualidades</p>
+      <div class="price-div"></div>
+      <ul class="price-feats">
+        <li class="feat"><div class="feat-chk">✓</div><span>Página web profesional (hasta 5 secciones)</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>Dominio .com.mx por 1 año incluido</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>Hosting y SSL (https) sin costo extra</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>Botón de WhatsApp directo a tu número</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>Optimizada para verse perfecto en celular</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>3 rondas de cambios incluidas</span></li>
+        <li class="feat"><div class="feat-chk">✓</div><span>Entrega garantizada en menos de 24 horas</span></li>
+      </ul>
+      <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web"
+         class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+        QUIERO MI PÁGINA AHORA →
+      </a>
+      <p class="price-note">Sin contratos. Sin mensualidades. Sin complicaciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-sec" id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">FAQ</span>
+      <h2>PREGUNTAS<br><em>FRECUENTES</em></h2>
+    </div>
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Puedo pedir cambios después de que esté lista?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Sí. Tienes 3 rondas de cambios incluidas durante el proceso de diseño. Después de publicada, cambios adicionales tienen un costo de $300 MXN por ronda.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Qué necesito para empezar?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Solo llenas nuestro formulario de onboarding (tarda 10 minutos), nos mandas tu logo si tienes uno, y algunas fotos de tu negocio. Si no tienes nada de eso, nosotros lo resolvemos sin costo extra.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿El dominio y el hosting son míos?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Sí, 100% tuyos. El dominio queda registrado a tu nombre. El primer año de hosting lo cubrimos nosotros. A partir del segundo año tú decides si continúas o migras a donde quieras.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Qué pasa si no me gusta el diseño?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Antes de publicar te mostramos la página completa para tu aprobación. Tienes 3 rondas de ajustes incluidas. Nunca publicamos nada sin tu OK explícito.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Solo trabajan en Monterrey?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Somos de Monterrey y atendemos principalmente el noreste de México, pero trabajamos con clientes de todo el país. Todo el proceso es 100% digital por WhatsApp.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL — único fondo naranja de la página -->
+<section class="cta-final" id="contacto">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>¿A QUÉ ESPERAS?<br>TU COMPETENCIA<br>YA ESTÁ ONLINE.</h2>
+      <p>Cada día sin página web es un cliente que se va con alguien más.<br>Empieza hoy.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web"
+           class="btn btn-dark btn-lg">💬 ESCRÍBENOS POR WHATSAPP</a>
+        <a href="mailto:hola@nortedigital.mx"
+           class="btn btn-dark btn-lg">✉️ MANDAR UN CORREO</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">NORTE<em>.</em>DIGITAL</div>
+        <p class="footer-tagline">Tu negocio online, hoy.</p>
+        <p class="footer-city">Hecho en Monterrey 🔶</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/528135554536" class="footer-link">
+          <span class="footer-link-icon">💬</span> 81 XXXX XXXX (WhatsApp)
+        </a>
+        <a href="mailto:hola@nortedigital.mx" class="footer-link">
+          <span class="footer-link-icon">✉️</span> hola@nortedigital.mx
+        </a>
+        <a href="#" class="footer-link">
+          <span class="footer-link-icon">📍</span> Monterrey, Nuevo León
+        </a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2026 Norte Digital. Todos los derechos reservados.</p>
+      <div class="footer-bot-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web"
+   class="wa" aria-label="Contactar por WhatsApp" title="Escríbenos por WhatsApp">💬</a>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // Mobile menu
+  const ham    = document.getElementById('ham');
+  const mobMenu = document.getElementById('mobMenu');
+  ham.addEventListener('click', () => {
+    const open = mobMenu.classList.toggle('open');
+    ham.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mob-l, .mob-menu .btn').forEach(el => {
+    el.addEventListener('click', () => {
+      mobMenu.classList.remove('open');
+      ham.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Scroll reveal
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item   = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 76, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
