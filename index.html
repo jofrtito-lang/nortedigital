@@ -585,93 +585,272 @@
     .cm-sep { width: 1px; background: rgba(255,92,0,0.15); }
 
     /* =====================
-       PRICING
+       PRICING — 3 PLANES
     ===================== */
     .price-sec { background: var(--bg); }
 
-    .price-card {
-      max-width: 540px;
-      margin: 0 auto;
+    /* Grid de 3 planes */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 80px;
+    }
+    @media (min-width: 900px) {
+      .plans-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+      }
+    }
+
+    /* Card base */
+    .plan-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
-      padding: 56px 48px;
-      text-align: center;
+      padding: 36px 28px;
       position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--ease), box-shadow var(--ease);
     }
-    .price-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--accent);
+    .plan-card:not(.pro):hover { border-color: rgba(255,92,0,0.3); }
+
+    /* Card PRO — destacado */
+    .plan-card.pro {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 12px 48px rgba(255,92,0,0.22);
+      background: var(--surface2);
+      padding: 52px 32px 40px;
     }
 
-    .price-badge {
-      display: inline-block;
-      background: var(--accent-bg);
-      border: 1px solid rgba(255,92,0,0.25);
-      color: var(--accent);
+    /* Badge MÁS POPULAR */
+    .plan-pop {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 6px 20px;
+      border-radius: var(--r-full);
+      white-space: nowrap;
+    }
+
+    .plan-tier {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: var(--r-full);
-      margin-bottom: 24px;
-    }
-
-    .price-display {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4px;
+      color: var(--muted);
       margin-bottom: 6px;
     }
-    .p-cur {
+    .plan-card.pro .plan-tier { color: var(--accent); }
+
+    .plan-title {
       font-family: var(--display);
-      font-size: 28px;
-      color: var(--muted);
-      margin-top: 14px;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 10px;
     }
-    .p-amt {
+
+    .plan-support {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+    .plan-cur {
       font-family: var(--display);
-      font-size: 96px;
+      font-size: 20px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .plan-amt {
+      font-family: var(--display);
+      font-size: clamp(52px, 7vw, 68px);
       line-height: 1;
       color: var(--text);
     }
-    .p-period { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .plan-card.pro .plan-amt { color: var(--accent); }
 
-    .price-div { height: 1px; background: var(--border); margin: 0 0 28px; }
+    .plan-period {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
 
-    .price-feats {
-      text-align: left;
+    .plan-div { height: 1px; background: var(--border); margin: 0 0 22px; }
+
+    .plan-feats {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 36px;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex: 1;
     }
-    .feat {
+    .plan-feat {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.4;
     }
-    .feat-chk {
-      width: 22px;
-      height: 22px;
+    .pf-ico {
+      width: 18px; height: 18px;
       border-radius: 50%;
-      background: var(--accent-bg);
-      border: 1px solid rgba(255,92,0,0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      color: var(--accent);
+      font-size: 9px;
       flex-shrink: 0;
+      margin-top: 2px;
     }
-    .price-note { font-size: 13px; color: var(--dim); margin-top: 16px; }
+    .pf-yes { background: var(--accent-bg); border: 1px solid rgba(255,92,0,0.25); color: var(--accent); }
+    .pf-no  { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--dim); }
+    .plan-feat.nope span { color: var(--dim); }
+
+    .plan-btn { width: 100%; justify-content: center; }
+    .plan-note {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 12px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* =====================
+       MANTENIMIENTO MENSUAL
+    ===================== */
+    .maint-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 72px;
+    }
+    .maint-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .maint-head h3 {
+      font-family: var(--display);
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+      margin-bottom: 10px;
+    }
+    .maint-head h3 em { color: var(--accent); font-style: normal; }
+    .maint-head p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+    .maint-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 700px) { .maint-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .maint-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color var(--ease);
+    }
+    .maint-card.pro {
+      border-color: var(--accent);
+      background: var(--surface2);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(255,92,0,0.15);
+    }
+    .maint-card:not(.pro):hover { border-color: rgba(255,92,0,0.3); }
+
+    .maint-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--display);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      padding: 3px 12px;
+      border-radius: var(--r-full);
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .maint-tier {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .maint-card.pro .maint-tier { color: var(--accent); }
+
+    .maint-name {
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .maint-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+    .maint-cur { font-family: var(--display); font-size: 16px; color: var(--muted); }
+    .maint-amt { font-family: var(--display); font-size: 44px; line-height: 1; }
+    .maint-card.pro .maint-amt { color: var(--accent); }
+    .maint-per { font-size: 12px; color: var(--muted); margin-left: 2px; }
+
+    .maint-feats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .maint-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .maint-feat::before {
+      content: '✓';
+      color: var(--accent);
+      font-size: 10px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .maint-note-global {
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 36px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
 
     /* =====================
        FAQ
@@ -965,10 +1144,10 @@
         <p>Tú nos das la información, nosotros hacemos todo: diseño, textos, fotos y configuración técnica.</p>
       </div>
       <div class="val-card reveal d2">
-        <span class="val-icon">🌐</span>
-        <div class="val-num">∞</div>
-        <h3>DOMINIO INCLUIDO</h3>
-        <p>Tu dirección web (tunegocio.com.mx) ya va incluida. Sin costos ocultos, sin sorpresas al final.</p>
+        <span class="val-icon">📈</span>
+        <div class="val-num">+</div>
+        <h3>RESULTADOS REALES</h3>
+        <p>Páginas diseñadas para que te escriban, te llamen y te compren. No solo para verse bonito.</p>
       </div>
     </div>
   </div>
@@ -1072,34 +1251,172 @@
 <!-- PRICING -->
 <section class="section price-sec" id="precio">
   <div class="container">
+
     <div class="sec-head reveal">
-      <span class="tag">Precio</span>
-      <h2>UN PRECIO.<br><em>SIN LETRA CHICA.</em></h2>
-      <p>Todo lo que necesitas para estar en internet, en un solo pago sin sorpresas.</p>
+      <span class="tag">Planes y precios</span>
+      <h2>ELIGE TU PLAN.<br><em>SIN LETRA CHICA.</em></h2>
+      <p>Todo listo para empezar, con opción de mantenimiento continuo.</p>
     </div>
-    <div class="price-card reveal">
-      <div class="price-badge">Todo incluido</div>
-      <div class="price-display">
-        <span class="p-cur">$</span>
-        <span class="p-amt">2,500</span>
+
+    <!-- ── 3 PLANES PRINCIPALES ── -->
+    <div class="plans-grid">
+
+      <!-- BÁSICO -->
+      <div class="plan-card reveal">
+        <div class="plan-tier">Plan Básico</div>
+        <div class="plan-title">ARRANQUE<br>RÁPIDO</div>
+        <p class="plan-support">Ideal para empezar rápido y validar que tu negocio funciona online.</p>
+        <div class="plan-price">
+          <span class="plan-cur">$</span>
+          <span class="plan-amt">2,500</span>
+        </div>
+        <p class="plan-period">MXN · Pago único</p>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Landing page hasta 3 secciones</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Botón de WhatsApp para recibir mensajes</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Optimizada para celular</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>1 ronda de cambios incluida</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Entrega en menos de 24 horas</span></li>
+          <li class="plan-feat nope"><div class="pf-ico pf-no">✗</div><span>Dominio no incluido</span></li>
+          <li class="plan-feat nope"><div class="pf-ico pf-no">✗</div><span>Hosting no incluido</span></li>
+          <li class="plan-feat nope"><div class="pf-ico pf-no">✗</div><span>Sin copywriting</span></li>
+        </ul>
+        <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20el%20Plan%20B%C3%A1sico%20%242%2C500"
+           class="btn btn-ghost plan-btn">QUIERO MI PÁGINA AHORA</a>
+        <p class="plan-note">Todo listo para empezar, con opción de mantenimiento continuo.</p>
       </div>
-      <p class="p-period">MXN · Pago único · Sin mensualidades</p>
-      <div class="price-div"></div>
-      <ul class="price-feats">
-        <li class="feat"><div class="feat-chk">✓</div><span>Página web profesional (hasta 5 secciones)</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>Dominio .com.mx por 1 año incluido</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>Hosting y SSL (https) sin costo extra</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>Botón de WhatsApp directo a tu número</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>Optimizada para verse perfecto en celular</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>3 rondas de cambios incluidas</span></li>
-        <li class="feat"><div class="feat-chk">✓</div><span>Entrega garantizada en menos de 24 horas</span></li>
-      </ul>
-      <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web"
-         class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
-        QUIERO MI PÁGINA AHORA →
-      </a>
-      <p class="price-note">Sin contratos. Sin mensualidades. Sin complicaciones.</p>
-    </div>
+
+      <!-- PRO ⭐ -->
+      <div class="plan-card pro reveal d1">
+        <div class="plan-pop">⭐ MÁS POPULAR</div>
+        <div class="plan-tier">Plan Pro</div>
+        <div class="plan-title">CLIENTES<br>CONSTANTES</div>
+        <p class="plan-support">La opción más elegida para negocios que quieren generar clientes de verdad.</p>
+        <div class="plan-price">
+          <span class="plan-cur">$</span>
+          <span class="plan-amt">5,500</span>
+        </div>
+        <p class="plan-period">MXN · Pago único</p>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Hasta 5 secciones para causar impacto</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Botón de WhatsApp + formulario de contacto</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Copywriting básico incluido</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>2–3 rondas de cambios</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Dominio .com.mx por 1 año</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Hosting + soporte 3 meses incluidos</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Setup técnico completo</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Entrega en menos de 24 horas</span></li>
+        </ul>
+        <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20el%20Plan%20Pro%20%245%2C500"
+           class="btn btn-primary plan-btn">QUIERO MI PÁGINA AHORA →</a>
+        <p class="plan-note">Todo listo para empezar, con opción de mantenimiento continuo.</p>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="plan-card reveal d2">
+        <div class="plan-tier">Plan Premium</div>
+        <div class="plan-title">VENTAS<br>EN SERIO</div>
+        <p class="plan-support">Para negocios que buscan escalar y vender más desde el primer día.</p>
+        <div class="plan-price">
+          <span class="plan-cur">$</span>
+          <span class="plan-amt">9,000</span>
+        </div>
+        <p class="plan-period">MXN · Pago único</p>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Página enfocada 100% en conversión</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Copywriting optimizado para vender</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Estructura estratégica de secciones</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Integraciones (formularios, CRM, etc.)</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Diseño más trabajado y personalizado</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Prioridad de entrega</span></li>
+          <li class="plan-feat"><div class="pf-ico pf-yes">✓</div><span>Soporte preferencial directo</span></li>
+        </ul>
+        <a href="https://wa.me/528135554536?text=Hola%2C%20quiero%20el%20Plan%20Premium%20%249%2C000"
+           class="btn btn-ghost plan-btn">QUIERO MI PÁGINA AHORA</a>
+        <p class="plan-note">Todo listo para empezar, con opción de mantenimiento continuo.</p>
+      </div>
+
+    </div><!-- /plans-grid -->
+
+    <!-- ── MANTENIMIENTO MENSUAL ── -->
+    <div class="maint-wrap reveal">
+
+      <div class="maint-head">
+        <span class="tag" style="margin-bottom:18px;display:inline-block;">Continuidad</span>
+        <h3>MANTENIMIENTO<br><em>MENSUAL</em></h3>
+        <p>Mantén tu página activa, segura y actualizada.<br>Tú atiendes clientes, nosotros nos encargamos de lo técnico.</p>
+      </div>
+
+      <div class="maint-grid">
+
+        <!-- Básico -->
+        <div class="maint-card">
+          <div class="maint-tier">Básico</div>
+          <div class="maint-name">ACTIVO Y SEGURO</div>
+          <div class="maint-price-row">
+            <span class="maint-cur">$</span>
+            <span class="maint-amt">349</span>
+            <span class="maint-per">/ mes</span>
+          </div>
+          <ul class="maint-feats">
+            <li class="maint-feat">Hosting incluido</li>
+            <li class="maint-feat">Sitio activo y con SSL (https)</li>
+            <li class="maint-feat">Soporte técnico básico</li>
+          </ul>
+          <a href="https://wa.me/528135554536?text=Hola%2C%20me%20interesa%20el%20Mantenimiento%20B%C3%A1sico%20%24349"
+             class="btn btn-ghost plan-btn" style="font-size:13px;padding:13px 20px;">CONTRATAR PLAN</a>
+        </div>
+
+        <!-- Pro ⭐ -->
+        <div class="maint-card pro">
+          <div class="maint-badge">RECOMENDADO</div>
+          <div class="maint-tier">Pro</div>
+          <div class="maint-name">CRECIMIENTO</div>
+          <div class="maint-price-row">
+            <span class="maint-cur">$</span>
+            <span class="maint-amt">549</span>
+            <span class="maint-per">/ mes</span>
+          </div>
+          <ul class="maint-feats">
+            <li class="maint-feat">Todo lo del plan Básico</li>
+            <li class="maint-feat">Hasta 2 cambios de contenido al mes</li>
+            <li class="maint-feat">Soporte prioritario por WhatsApp</li>
+            <li class="maint-feat">Ajustes de textos e imágenes</li>
+          </ul>
+          <a href="https://wa.me/528135554536?text=Hola%2C%20me%20interesa%20el%20Mantenimiento%20Pro%20%24549"
+             class="btn btn-primary plan-btn" style="font-size:13px;padding:13px 20px;">CONTRATAR PLAN →</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="maint-card">
+          <div class="maint-tier">Premium</div>
+          <div class="maint-name">SIN LÍMITES</div>
+          <div class="maint-price-row">
+            <span class="maint-cur">$</span>
+            <span class="maint-amt">799</span>
+            <span class="maint-per">/ mes</span>
+          </div>
+          <ul class="maint-feats">
+            <li class="maint-feat">Todo lo del plan Pro</li>
+            <li class="maint-feat">Cambios ilimitados (uso razonable)</li>
+            <li class="maint-feat">Optimización de conversión mensual</li>
+            <li class="maint-feat">Recomendaciones para generar más clientes</li>
+          </ul>
+          <a href="https://wa.me/528135554536?text=Hola%2C%20me%20interesa%20el%20Mantenimiento%20Premium%20%24799"
+             class="btn btn-ghost plan-btn" style="font-size:13px;padding:13px 20px;">CONTRATAR PLAN</a>
+        </div>
+
+      </div><!-- /maint-grid -->
+
+      <p class="maint-note-global">
+        ⚠️ Después del periodo incluido en tu plan, el mantenimiento mensual es necesario para mantener tu sitio activo y actualizado. Sin mantenimiento, el sitio puede quedar fuera de línea.
+      </p>
+
+    </div><!-- /maint-wrap -->
+
   </div>
 </section>
 
@@ -1114,10 +1431,34 @@
 
       <div class="faq-item">
         <div class="faq-q">
-          <span>¿Puedo pedir cambios después de que esté lista?</span>
+          <span>¿Cuál plan me conviene?</span>
           <div class="faq-ico">+</div>
         </div>
-        <div class="faq-a">Sí. Tienes 3 rondas de cambios incluidas durante el proceso de diseño. Después de publicada, cambios adicionales tienen un costo de $300 MXN por ronda.</div>
+        <div class="faq-a">Depende de tu objetivo. Si quieres empezar rápido y probar, el Plan Básico ($2,500) es tu entrada. Si quieres empezar a generar clientes de verdad con dominio y todo incluido, el Plan Pro ($5,500) es el más elegido. Y si tu negocio ya está listo para escalar con una página enfocada en ventas, el Plan Premium ($9,000) es lo tuyo.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿El dominio y el hosting están incluidos en todos los planes?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">No en todos. El Plan Básico no incluye dominio ni hosting — tú los consigues por tu cuenta o los agregamos con costo extra. El Plan Pro incluye dominio .com.mx por 1 año y hosting con soporte por 3 meses. El Plan Premium también los incluye con prioridad. En todos los casos, el dominio queda registrado a tu nombre.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Cuántos cambios puedo pedir durante el diseño?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Varía según tu plan: el Plan Básico incluye 1 ronda de cambios, el Plan Pro incluye 2 a 3 rondas, y el Plan Premium tiene ajustes sin límite durante el proceso. En todos los casos, nunca publicamos tu página sin tu aprobación.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>¿Qué es el mantenimiento mensual y por qué lo necesito?</span>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">El mantenimiento mensual es lo que mantiene tu página activa, segura y funcionando. Sin él, el hosting vence y tu sitio puede quedar fuera de línea. El plan Básico de mantenimiento ($349/mes) cubre hosting y seguridad. El Pro ($549/mes) agrega hasta 2 cambios al mes. El Premium ($799/mes) incluye cambios ilimitados y optimización continua para generar más clientes.</div>
       </div>
 
       <div class="faq-item">
@@ -1125,15 +1466,7 @@
           <span>¿Qué necesito para empezar?</span>
           <div class="faq-ico">+</div>
         </div>
-        <div class="faq-a">Solo llenas nuestro formulario de onboarding (tarda 10 minutos), nos mandas tu logo si tienes uno, y algunas fotos de tu negocio. Si no tienes nada de eso, nosotros lo resolvemos sin costo extra.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">
-          <span>¿El dominio y el hosting son míos?</span>
-          <div class="faq-ico">+</div>
-        </div>
-        <div class="faq-a">Sí, 100% tuyos. El dominio queda registrado a tu nombre. El primer año de hosting lo cubrimos nosotros. A partir del segundo año tú decides si continúas o migras a donde quieras.</div>
+        <div class="faq-a">Nada complicado. Llenas nuestro formulario de onboarding (tarda unos 10 minutos), nos mandas tu logo si tienes uno y algunas fotos de tu negocio. Si no tienes nada de eso, nosotros lo resolvemos sin costo extra. Tú te enfocas en tu negocio, nosotros en tu página.</div>
       </div>
 
       <div class="faq-item">
@@ -1141,7 +1474,7 @@
           <span>¿Qué pasa si no me gusta el diseño?</span>
           <div class="faq-ico">+</div>
         </div>
-        <div class="faq-a">Antes de publicar te mostramos la página completa para tu aprobación. Tienes 3 rondas de ajustes incluidas. Nunca publicamos nada sin tu OK explícito.</div>
+        <div class="faq-a">Antes de publicar te mostramos la página completa por WhatsApp para tu aprobación. Dinos qué cambiar y lo ajustamos dentro de las rondas de tu plan. Nunca subimos nada sin tu OK.</div>
       </div>
 
       <div class="faq-item">
@@ -1149,7 +1482,7 @@
           <span>¿Solo trabajan en Monterrey?</span>
           <div class="faq-ico">+</div>
         </div>
-        <div class="faq-a">Somos de Monterrey y atendemos principalmente el noreste de México, pero trabajamos con clientes de todo el país. Todo el proceso es 100% digital por WhatsApp.</div>
+        <div class="faq-a">Somos de Monterrey y atendemos principalmente el noreste de México, pero trabajamos con negocios de todo el país. Todo el proceso es 100% por WhatsApp — sin reuniones, sin complicaciones.</div>
       </div>
 
     </div>
@@ -1183,7 +1516,7 @@
       </div>
       <div class="footer-links">
         <a href="https://wa.me/528135554536" class="footer-link">
-          <span class="footer-link-icon">💬</span> 81 XXXX XXXX (WhatsApp)
+          <span class="footer-link-icon">💬</span> 81 3555 4536 (WhatsApp)
         </a>
         <a href="mailto:hola@nortedigital.mx" class="footer-link">
           <span class="footer-link-icon">✉️</span> hola@nortedigital.mx
